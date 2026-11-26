@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Reyansh's Game Lounge — Play 3D Browser Games with Friends</title>
-  <meta name="description" content="Welcome to Reyansh's Game Lounge! Play Bunny Star Hop 3D, Helios Fall 3D, and more 3D browser games instantly with zero downloads." />
+  <meta name="description" content="Welcome to Reyansh's Game Lounge! Play Bunny Star Hop 3D, Helios Fall 3D, Seed to Forest — Science Adventure, and more browser games instantly with zero downloads." />
   <meta property="og:title" content="🕹️⭐ Reyansh's Game Lounge — 3D Browser Arcade" />
-  <meta property="og:description" content="Click to play Reyansh's 3D games right in your browser: Bunny Star Hop 3D &amp; Helios Fall 3D!" />
+  <meta property="og:description" content="Click to play Reyansh's games right in your browser: Bunny Star Hop 3D, Helios Fall 3D &amp; Seed to Forest — Science Adventure!" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://asthanarht.github.io/reyanshs-game-lounge/" />
   <link rel="stylesheet" href="styles.css" />
@@ -28,7 +28,7 @@
       <div class="header-stats" aria-label="Arcade Statistics">
         <div class="stat-pill">
           <span class="stat-label">Games Live</span>
-          <strong class="stat-num" id="stat-total-games">2</strong>
+          <strong class="stat-num" id="stat-total-games">3</strong>
         </div>
         <div class="stat-pill">
           <span class="stat-label">Total Launches</span>
@@ -61,7 +61,7 @@
               Welcome to Reyansh’s 3D Game World
             </h2>
             <p class="hero-description">
-              Every game here runs directly in your browser with real 3D graphics—no downloads or installs needed. Hop across sunny star islands in <strong>Bunny Star Hop 3D</strong> or blast through a collapsing alien megastructure in <strong>Helios Fall 3D</strong>!
+              Every game here runs directly in your browser with zero downloads or installs needed. Hop across sunny star islands in <strong>Bunny Star Hop 3D</strong>, blast through a collapsing alien megastructure in <strong>Helios Fall 3D</strong>, or grow a living ecosystem in <strong>Seed to Forest — Science Adventure</strong>!
             </p>
             <div class="hero-cta-row">
               <button type="button" class="hero-play-btn" id="btn-hero-play-bunny">
@@ -69,6 +69,9 @@
               </button>
               <button type="button" class="hero-play-btn alt-cyan" id="btn-hero-play-helios">
                 ▶ Play Helios Fall 3D
+              </button>
+              <button type="button" class="hero-play-btn alt-gold" id="btn-hero-play-seed">
+                ▶ Play Seed to Forest
               </button>
             </div>
             <div class="share-url-pill">
@@ -96,6 +99,13 @@
                 <div>
                   <strong>Aethelgard Dyson Ring</strong>
                   <p>4-Stage Sci-Fi Campaign &amp; Boss Run</p>
+                </div>
+              </div>
+              <div class="Mini-trophy-row">
+                <span class="trophy-dot gold"></span>
+                <div>
+                  <strong>Seed to Forest Canopy</strong>
+                  <p>3-Stage Plant &amp; Pollinator Science Lab</p>
                 </div>
               </div>
             </div>
@@ -151,6 +161,7 @@
           <button type="button" class="filter-pill active" data-filter="all">All Games</button>
           <button type="button" class="filter-pill" data-filter="Kid Adventure">Kid Adventure</button>
           <button type="button" class="filter-pill" data-filter="Sci-Fi Story">Sci-Fi Story</button>
+          <button type="button" class="filter-pill" data-filter="Science & Nature">Science &amp; Nature</button>
           <button type="button" class="filter-pill" data-filter="favorites">★ Favorites</button>
         </div>
 
@@ -218,6 +229,8 @@
         <a href="https://asthanarht.github.io/bunny-star-hop-3d/" target="_blank" rel="noopener noreferrer">Bunny Star Hop 3D ↗</a>
         <span>·</span>
         <a href="https://asthanarht.github.io/helios-fall-3d/" target="_blank" rel="noopener noreferrer">Helios Fall 3D ↗</a>
+        <span>·</span>
+        <a href="https://asthanarht.github.io/seed-to-forest/" target="_blank" rel="noopener noreferrer">Seed to Forest ↗</a>
       </p>
     </footer>
   </div>
@@ -266,6 +279,7 @@
             <select id="input-category">
               <option value="Kid Adventure">Kid Adventure</option>
               <option value="Sci-Fi Story">Sci-Fi Story</option>
+              <option value="Science & Nature">Science &amp; Nature</option>
               <option value="3D Action">3D Action</option>
               <option value="Puzzle & Strategy">Puzzle &amp; Strategy</option>
             </select>

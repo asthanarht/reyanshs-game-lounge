@@ -11,10 +11,15 @@
     CUSTOM_GAMES: "reyansh_lounge_custom_games_v1"
   };
 
-  let favorites = loadJSON(STORAGE_KEYS.FAVS, ["bunny-star-hop-3d", "helios-fall-3d"]);
+  let favorites = loadJSON(STORAGE_KEYS.FAVS, [
+    "bunny-star-hop-3d",
+    "helios-fall-3d",
+    "seed-to-forest"
+  ]);
   let playCounts = loadJSON(STORAGE_KEYS.PLAYS, {
     "bunny-star-hop-3d": 12,
-    "helios-fall-3d": 8
+    "helios-fall-3d": 8,
+    "seed-to-forest": 6
   });
   let customGames = loadJSON(STORAGE_KEYS.CUSTOM_GAMES, []);
 
@@ -292,6 +297,102 @@
         ctx.lineWidth = 2;
         ctx.stroke();
         ctx.restore();
+      } else if (style === "seed-to-forest") {
+        // Sunny botanical sky & living forest ecosystem for Seed to Forest
+        const sky = ctx.createLinearGradient(0, 0, 0, h);
+        sky.addColorStop(0, "#064e3b");
+        sky.addColorStop(0.55, "#047857");
+        sky.addColorStop(1, "#065f46");
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, h);
+
+        // Glowing golden sun with rays
+        const sunX = w * 0.82;
+        const sunY = h * 0.25;
+        const sunGlow = ctx.createRadialGradient(sunX, sunY, 6, sunX, sunY, 65);
+        sunGlow.addColorStop(0, "rgba(254, 240, 138, 0.95)");
+        sunGlow.addColorStop(0.45, "rgba(251, 191, 36, 0.45)");
+        sunGlow.addColorStop(1, "rgba(251, 191, 36, 0)");
+        ctx.fillStyle = sunGlow;
+        ctx.beginPath();
+        ctx.arc(sunX, sunY, 65, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Rich soil & lush meadow hills
+        ctx.fillStyle = "#78350f";
+        ctx.beginPath();
+        ctx.ellipse(w * 0.5, h * 0.96, 310, 48, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#22c55e";
+        ctx.beginPath();
+        ctx.ellipse(w * 0.5, h * 0.88, 290, 40, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Stage 1: Sprouting Seed (Left)
+        const s1x = w * 0.22;
+        const s1y = h * 0.74;
+        ctx.strokeStyle = "#86efac";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(s1x, s1y + 10);
+        ctx.quadraticCurveTo(s1x, s1y - 12, s1x + Math.sin(t * 2.5) * 4, s1y - 24);
+        ctx.stroke();
+        ctx.fillStyle = "#4ade80";
+        ctx.beginPath();
+        ctx.ellipse(s1x - 8, s1y - 18, 9, 5, -0.4, 0, Math.PI * 2);
+        ctx.ellipse(s1x + 8, s1y - 22, 9, 5, 0.4, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Stage 2: Young Sapling (Center)
+        const s2x = w * 0.48;
+        const s2y = h * 0.72;
+        ctx.fillStyle = "#92400e";
+        ctx.fillRect(s2x - 5, s2y - 34, 10, 44);
+        ctx.fillStyle = "#34d399";
+        ctx.beginPath();
+        ctx.arc(s2x + Math.sin(t * 2) * 3, s2y - 44, 24, 0, Math.PI * 2);
+        ctx.arc(s2x - 14, s2y - 34, 17, 0, Math.PI * 2);
+        ctx.arc(s2x + 14, s2y - 34, 17, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Stage 3: Full Blooming Forest Tree (Right)
+        const s3x = w * 0.72;
+        const s3y = h * 0.74;
+        ctx.fillStyle = "#78350f";
+        ctx.fillRect(s3x - 8, s3y - 58, 16, 68);
+        ctx.fillStyle = "#10b981";
+        ctx.beginPath();
+        ctx.arc(s3x, s3y - 74, 34, 0, Math.PI * 2);
+        ctx.arc(s3x - 22, s3y - 56, 25, 0, Math.PI * 2);
+        ctx.arc(s3x + 22, s3y - 56, 25, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Pollinator flowers on the canopy
+        const blossoms = [
+          [s3x - 14, s3y - 78, "#f472b6"],
+          [s3x + 16, s3y - 68, "#fbbf24"],
+          [s3x - 4, s3y - 54, "#c084fc"]
+        ];
+        blossoms.forEach(([bx, by, col], idx) => {
+          ctx.fillStyle = col;
+          ctx.beginPath();
+          ctx.arc(bx, by + Math.sin(t * 3 + idx) * 2, 5.5, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Buzzing pollinator bee
+        const beeX = w * 0.36 + Math.cos(t * 2.2) * 55;
+        const beeY = h * 0.36 + Math.sin(t * 4.4) * 14;
+        ctx.fillStyle = "#fbbf24";
+        ctx.beginPath();
+        ctx.ellipse(beeX, beeY, 8, 5.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#e0f2fe";
+        ctx.beginPath();
+        ctx.ellipse(beeX - 2, beeY - 6, 4, 6, -0.3, 0, Math.PI * 2);
+        ctx.ellipse(beeX + 3, beeY - 6, 4, 6, 0.3, 0, Math.PI * 2);
+        ctx.fill();
       } else {
         // Custom game dynamic arcade grid
         const bg = ctx.createLinearGradient(0, 0, w, h);
@@ -395,6 +496,7 @@
   let heroCamera = null;
   let bunnyStarGroup = null;
   let heliosRingGroup = null;
+  let seedForestGroup = null;
   let mouseNormX = 0;
   let mouseNormY = 0;
 
@@ -483,6 +585,32 @@
 
     heroScene.add(heliosRingGroup);
 
+    // 3. Seed to Forest Living Canopy Tree Trophy (Center-Right)
+    seedForestGroup = new THREE.Group();
+    seedForestGroup.position.set(1.4, -0.5, 0.6);
+
+    const trunkGeo = new THREE.CylinderGeometry(0.22, 0.35, 1.3, 12);
+    const trunkMat = new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: 0.7 });
+    const trunkMesh = new THREE.Mesh(trunkGeo, trunkMat);
+    trunkMesh.position.y = -0.6;
+    seedForestGroup.add(trunkMesh);
+
+    const foliageMat = new THREE.MeshStandardMaterial({
+      color: 0x22c55e,
+      emissive: 0x15803d,
+      emissiveIntensity: 0.25,
+      roughness: 0.35
+    });
+    const cone1 = new THREE.Mesh(new THREE.ConeGeometry(1.25, 1.5, 16), foliageMat);
+    cone1.position.y = 0.2;
+    seedForestGroup.add(cone1);
+
+    const cone2 = new THREE.Mesh(new THREE.ConeGeometry(0.95, 1.3, 16), foliageMat);
+    cone2.position.y = 0.95;
+    seedForestGroup.add(cone2);
+
+    heroScene.add(seedForestGroup);
+
     resizeHero3D();
     window.addEventListener("resize", resizeHero3D);
     window.addEventListener("mousemove", (e) => {
@@ -515,6 +643,10 @@
       if (heliosRingGroup) {
         heliosRingGroup.rotation.y = -t * 0.6 + mouseNormX * 0.4;
         heliosRingGroup.rotation.z = t * 0.35 + mouseNormY * 0.25;
+      }
+      if (seedForestGroup) {
+        seedForestGroup.rotation.y = t * 0.65 + mouseNormX * 0.3;
+        seedForestGroup.position.y = -0.45 + Math.cos(t * 2.0) * 0.18;
       }
       heroRenderer.render(heroScene, heroCamera);
     }
@@ -618,6 +750,9 @@
 
     const btnHelios = document.getElementById("btn-hero-play-helios");
     if (btnHelios) btnHelios.addEventListener("click", () => launchInLounge("helios-fall-3d"));
+
+    const btnSeed = document.getElementById("btn-hero-play-seed");
+    if (btnSeed) btnSeed.addEventListener("click", () => launchInLounge("seed-to-forest"));
 
     // Surprise Me button
     const btnSurprise = document.getElementById("btn-surprise-me");

@@ -52,5 +52,28 @@ window.REYANSH_GAMES = [
       "Real-time 3D camera switcher (Dynamic, Cinema Tilt, Chase 3D, Overhead)",
       "Built-in Suit Assist shield mode & full 4-Act Story Chronicle reader"
     ]
+  },
+  {
+    id: "seed-to-forest",
+    title: "Seed to Forest — Science Adventure",
+    subtitle: "3-Stage Interactive Plant & Ecosystem Science Game",
+    playUrl: "https://asthanarht.github.io/seed-to-forest/",
+    repoUrl: "https://github.com/asthanarht/seed-to-forest",
+    category: "Science & Nature",
+    tags: ["Science Lab", "3-Stage Ecosystem", "Pollinators", "Kid Friendly"],
+    badge: "Science Adventure",
+    accentColor: "#4ade80",
+    secondaryColor: "#fbbf24",
+    artStyle: "seed-to-forest",
+    players: "1 Player",
+    engine: "Interactive SVG & Science",
+    description:
+      "Team up with Professor Owl to turn 3 mystery seeds into a thriving living forest! Match each seed with its ideal soil and sunlight spot, balance water, sun, shade, and compost to help sprouts grow, and guide pollinators across the forest canopy.",
+    controls: "Mouse / Touch to Pick Soil & Sunlight · Balance Water/Sun/Compost Tools · Guide Pollinators",
+    highlights: [
+      "Stage 1 (Plant): Decode mystery seed clues to pick the right soil & sunlight spot",
+      "Stage 2 (Grow): Balance live Water & Sunlight meters in the green zone with Compost boosts",
+      "Stage 3 (Forest): Match bees, butterflies & birds to pollinate flowers and unlock real science facts"
+    ]
   }
 ];

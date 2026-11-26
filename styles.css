@@ -319,6 +319,11 @@ body {
   color: #05131d;
 }
 
+.hero-play-btn.alt-gold {
+  background-color: var(--accent-gold);
+  color: #090d16;
+}
+
 .hero-play-btn:hover {
   transform: translateY(-2px);
   filter: brightness(1.07);
@@ -395,6 +400,11 @@ body {
 .trophy-dot.cyan {
   background-color: var(--accent-cyan);
   box-shadow: 0 0 10px var(--accent-cyan);
+}
+
+.trophy-dot.gold {
+  background-color: var(--accent-gold);
+  box-shadow: 0 0 10px var(--accent-gold);
 }
 
 /* Embedded Arcade Theater */

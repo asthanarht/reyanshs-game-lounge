@@ -12,6 +12,8 @@ Welcome to **Reyansh's Game Lounge** — an interactive 3D browser arcade and ga
    - Hop across a sunny 3D meadow island, bounce on giant mushrooms, fly through sky hoops, stomp goofy slimes, unlock silly hats, and race the clock in 60s Star Rush!
 2. **☀️🚀 [Helios Fall 3D: The Last Archivist of Aethelgard](https://asthanarht.github.io/helios-fall-3d/)** ([Repo](https://github.com/asthanarht/helios-fall-3d))
    - A 4-stage 3D WebGL sci-fi story adventure: Zero-G EVA salvage, harmonic laser relay puzzles, 360° drone defense, and a high-speed slipstream boss battle against Warden Prime!
+3. **🌱🦉 [Seed to Forest — Science Adventure](https://asthanarht.github.io/seed-to-forest/)** ([Repo](https://github.com/asthanarht/seed-to-forest))
+   - A 3-stage interactive plant & ecosystem science adventure: match mystery seeds to soil & sunlight, balance water/sun/compost to grow saplings, and guide pollinators to build a thriving forest!
 
 ---
 
