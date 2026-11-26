@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reyansh's Game Lounge — 3D Browser Arcade &amp; Game Library</title>
+  <title>Reyansh's Game Lounge — Play 3D Browser Games with Friends</title>
+  <meta name="description" content="Welcome to Reyansh's Game Lounge! Play Bunny Star Hop 3D, Helios Fall 3D, and more 3D browser games instantly with zero downloads." />
+  <meta property="og:title" content="🕹️⭐ Reyansh's Game Lounge — 3D Browser Arcade" />
+  <meta property="og:description" content="Click to play Reyansh's 3D games right in your browser: Bunny Star Hop 3D &amp; Helios Fall 3D!" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://asthanarht.github.io/reyanshs-game-lounge/" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -32,14 +37,14 @@
       </div>
 
       <div class="header-actions">
-        <button type="button" class="action-btn ghost-btn" id="btn-surprise-me" title="Launch a random game from the lounge">
-          Surprise Me!
+        <button type="button" class="action-btn share-btn" id="btn-share-lounge" title="Copy the public link to share with friends">
+          🔗 Copy Link for Friends
         </button>
-        <button type="button" class="action-btn ghost-btn" id="btn-creator-guide">
-          How to Add Games
+        <button type="button" class="action-btn ghost-btn" id="btn-surprise-me" title="Launch a random game from the lounge">
+          🎲 Surprise Me!
         </button>
         <button type="button" class="action-btn primary-btn" id="btn-open-add-modal">
-          + Add Game to Lounge
+          + Add Game
         </button>
       </div>
     </header>
@@ -65,6 +70,11 @@
               <button type="button" class="hero-play-btn alt-cyan" id="btn-hero-play-helios">
                 ▶ Play Helios Fall 3D
               </button>
+            </div>
+            <div class="share-url-pill">
+              <span class="share-url-label">Friend Link:</span>
+              <code id="public-lounge-url">https://asthanarht.github.io/reyanshs-game-lounge/</code>
+              <button type="button" class="copy-inline-btn" id="btn-copy-inline-url">Copy URL</button>
             </div>
           </div>
 

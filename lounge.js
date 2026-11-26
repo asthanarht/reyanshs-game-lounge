@@ -112,16 +112,14 @@
           </div>
           <div class="card-actions">
             <button type="button" class="btn-play-inline" data-play-inline="${escapeAttr(game.id)}">
-              ▶ Play in Lounge
+              ▶ Play Now in Lounge
             </button>
             <a href="${escapeAttr(game.playUrl)}" target="_blank" rel="noopener noreferrer" class="btn-launch-tab" data-launch-tab="${escapeAttr(game.id)}">
-              Launch Fullscreen ↗
+              Fullscreen Tab ↗
             </a>
-            ${
-              game.repoUrl
-                ? `<a href="${escapeAttr(game.repoUrl)}" target="_blank" rel="noopener noreferrer" class="btn-repo-link" title="View Source on GitHub">GitHub</a>`
-                : ""
-            }
+            <button type="button" class="btn-repo-link" data-share-game="${escapeAttr(game.id)}" title="Copy direct link to play this game inside Reyansh's Game Lounge">
+              🔗 Share
+            </button>
           </div>
         </div>
       `;
@@ -348,7 +346,21 @@
     if (engineEl) engineEl.textContent = game.engine || "3D WebGL";
     if (controlsEl) controlsEl.textContent = `Controls: ${game.controls || "WASD / Arrows"}`;
     if (newTabEl) newTabEl.href = game.playUrl;
-    if (iframe) iframe.src = game.playUrl;
+    if (iframe) {
+      iframe.onload = () => {
+        try {
+          iframe.focus();
+          if (iframe.contentWindow) iframe.contentWindow.focus();
+        } catch (_) {}
+      };
+      iframe.src = game.playUrl;
+    }
+
+    try {
+      const nextUrl = new URL(window.location.href);
+      nextUrl.searchParams.set("play", game.id);
+      window.history.replaceState({}, "", nextUrl.toString());
+    } catch (_) {}
 
     if (switchWrap) {
       switchWrap.innerHTML = getAllGames()
@@ -546,8 +558,40 @@
         }
         saveJSON(STORAGE_KEYS.FAVS, favorites);
         renderGamesGrid();
+        return;
+      }
+
+      const shareGameBtn = e.target.closest("[data-share-game]");
+      if (shareGameBtn) {
+        const id = shareGameBtn.getAttribute("data-share-game");
+        const shareUrl = `https://asthanarht.github.io/reyanshs-game-lounge/?play=${encodeURIComponent(id)}`;
+        copyTextWithFeedback(shareGameBtn, shareUrl, "✓ Link Copied!", "🔗 Share");
       }
     });
+
+    const shareLoungeBtn = document.getElementById("btn-share-lounge");
+    if (shareLoungeBtn) {
+      shareLoungeBtn.addEventListener("click", () => {
+        copyTextWithFeedback(
+          shareLoungeBtn,
+          "https://asthanarht.github.io/reyanshs-game-lounge/",
+          "✓ Lounge Link Copied!",
+          "🔗 Copy Link for Friends"
+        );
+      });
+    }
+
+    const copyInlineBtn = document.getElementById("btn-copy-inline-url");
+    if (copyInlineBtn) {
+      copyInlineBtn.addEventListener("click", () => {
+        copyTextWithFeedback(
+          copyInlineBtn,
+          "https://asthanarht.github.io/reyanshs-game-lounge/",
+          "✓ Copied!",
+          "Copy URL"
+        );
+      });
+    }
 
     // Filter pills
     document.querySelectorAll(".filter-pill").forEach((pill) => {
@@ -718,9 +762,30 @@
     return escapeHTML(str).replace(/'/g, "&#39;");
   }
 
+  function copyTextWithFeedback(btn, text, copiedLabel, defaultLabel) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(() => {});
+    }
+    if (btn) {
+      btn.textContent = copiedLabel;
+      setTimeout(() => {
+        btn.textContent = defaultLabel;
+      }, 2000);
+    }
+  }
+
   // Boot
   renderGamesGrid();
   bindEvents();
   initHero3D();
   requestAnimationFrame(tickLoop);
+
+  // Auto-open game if ?play=<game-id> is in the shared URL
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const playId = params.get("play");
+    if (playId && getAllGames().some((g) => g.id === playId)) {
+      setTimeout(() => launchInLounge(playId), 200);
+    }
+  } catch (_) {}
 })();

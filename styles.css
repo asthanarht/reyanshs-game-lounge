@@ -185,6 +185,52 @@ body {
   background-color: #fcd34d;
 }
 
+.share-btn {
+  background-color: rgba(52, 211, 153, 0.16);
+  color: #a7f3d0;
+  border: 1px solid rgba(52, 211, 153, 0.55);
+}
+
+.share-btn:hover {
+  background-color: rgba(52, 211, 153, 0.28);
+}
+
+.share-url-pill {
+  margin-top: 14px;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  background-color: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  border-radius: 10px;
+  padding: 7px 12px;
+  font-size: 0.82rem;
+}
+
+.share-url-label {
+  color: var(--accent-gold);
+  font-weight: 700;
+}
+
+.share-url-pill code {
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+  font-size: 0.8rem;
+}
+
+.copy-inline-btn {
+  appearance: none;
+  background-color: var(--accent-cyan);
+  color: #04131d;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
 /* Interactive 3D Hero Stage */
 .hero-banner {
   position: relative;
