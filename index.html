@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reyansh's Game Lounge — 3D Browser Arcade &amp; Game Library</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="lounge-shell">
+    <!-- Top Arcade Navigation Header -->
+    <header class="lounge-header" role="banner">
+      <div class="brand-lockup">
+        <div class="brand-emblem" aria-hidden="true">
+          <span class="emblem-star">★</span>
+        </div>
+        <div class="brand-titles">
+          <span class="brand-kicker">OFFICIAL GITHUB ARCADE PORTAL</span>
+          <h1 class="brand-name">Reyansh’s Game Lounge</h1>
+        </div>
+      </div>
+
+      <div class="header-stats" aria-label="Arcade Statistics">
+        <div class="stat-pill">
+          <span class="stat-label">Games Live</span>
+          <strong class="stat-num" id="stat-total-games">2</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Total Launches</span>
+          <strong class="stat-num" id="stat-total-plays">0</strong>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="action-btn ghost-btn" id="btn-surprise-me" title="Launch a random game from the lounge">
+          Surprise Me!
+        </button>
+        <button type="button" class="action-btn ghost-btn" id="btn-creator-guide">
+          How to Add Games
+        </button>
+        <button type="button" class="action-btn primary-btn" id="btn-open-add-modal">
+          + Add Game to Lounge
+        </button>
+      </div>
+    </header>
+
+    <main class="lounge-main">
+      <!-- Interactive 3D Hero Stage -->
+      <section class="hero-banner" aria-labelledby="hero-heading">
+        <canvas id="lounge-3d-canvas" aria-hidden="true"></canvas>
+
+        <div class="hero-content">
+          <div class="hero-copy">
+            <span class="hero-badge">3D WEBGL BROWSER ARCADE · PLAY INSTANTLY</span>
+            <h2 id="hero-heading" class="hero-title">
+              Welcome to Reyansh’s 3D Game World
+            </h2>
+            <p class="hero-description">
+              Every game here runs directly in your browser with real 3D graphics—no downloads or installs needed. Hop across sunny star islands in <strong>Bunny Star Hop 3D</strong> or blast through a collapsing alien megastructure in <strong>Helios Fall 3D</strong>!
+            </p>
+            <div class="hero-cta-row">
+              <button type="button" class="hero-play-btn" id="btn-hero-play-bunny">
+                ▶ Play Bunny Star Hop 3D
+              </button>
+              <button type="button" class="hero-play-btn alt-cyan" id="btn-hero-play-helios">
+                ▶ Play Helios Fall 3D
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-spotlight-card" id="hero-spotlight-card">
+            <div class="spotlight-top">
+              <span class="spotlight-tag">INTERACTIVE 3D SHOWCASE</span>
+              <span class="spotlight-hint">Move mouse to rotate 3D trophies</span>
+            </div>
+            <div class="spotlight-items">
+              <div class="Mini-trophy-row">
+                <span class="trophy-dot emerald"></span>
+                <div>
+                  <strong>Star Island Hopper</strong>
+                  <p>3D Bunny Meadow &amp; Mushroom Bounce</p>
+                </div>
+              </div>
+              <div class="Mini-trophy-row">
+                <span class="trophy-dot cyan"></span>
+                <div>
+                  <strong>Aethelgard Dyson Ring</strong>
+                  <p>4-Stage Sci-Fi Campaign &amp; Boss Run</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Embedded Arcade Theater (Opens when clicking "Play in Lounge") -->
+      <section class="arcade-theater" id="arcade-theater" hidden aria-label="Live Arcade Cabinet Player">
+        <div class="theater-topbar">
+          <div class="theater-title-group">
+            <span class="live-indicator" aria-hidden="true"></span>
+            <h2 class="theater-game-title" id="theater-game-title">Playing Game</h2>
+            <span class="theater-engine-tag" id="theater-engine-tag">Three.js 3D</span>
+          </div>
+
+          <div class="theater-quick-switch" id="theater-quick-switch" aria-label="Quick Switch Game"></div>
+
+          <div class="theater-controls">
+            <button type="button" class="theater-btn" id="btn-theater-reload" title="Restart / Reload Game">
+              Reload
+            </button>
+            <button type="button" class="theater-btn" id="btn-theater-fullscreen" title="Toggle Fullscreen Arcade Mode">
+              Fullscreen
+            </button>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="theater-btn" id="btn-theater-newtab">
+              Open Full Tab ↗
+            </a>
+            <button type="button" class="theater-btn danger-btn" id="btn-theater-close">
+              Close Player ✕
+            </button>
+          </div>
+        </div>
+
+        <div class="theater-viewport-wrap" id="theater-viewport-wrap">
+          <iframe
+            id="theater-iframe"
+            title="Reyansh's Game Lounge Live Game Player"
+            allow="fullscreen; autoplay; gamepad"
+            loading="lazy"
+          ></iframe>
+        </div>
+
+        <div class="theater-footer">
+          <span class="theater-controls-hint" id="theater-controls-hint">Controls: WASD / Arrows</span>
+          <span class="theater-tip">Tip: Click inside the game window so keyboard controls respond immediately!</span>
+        </div>
+      </section>
+
+      <!-- Filter & Search Controls -->
+      <section class="library-toolbar" aria-label="Filter and Search Games">
+        <div class="filter-pills" role="tablist" aria-label="Game Categories">
+          <button type="button" class="filter-pill active" data-filter="all">All Games</button>
+          <button type="button" class="filter-pill" data-filter="Kid Adventure">Kid Adventure</button>
+          <button type="button" class="filter-pill" data-filter="Sci-Fi Story">Sci-Fi Story</button>
+          <button type="button" class="filter-pill" data-filter="favorites">★ Favorites</button>
+        </div>
+
+        <div class="search-wrap">
+          <label for="game-search" class="sr-only">Search games</label>
+          <input
+            type="search"
+            id="game-search"
+            class="search-input"
+            placeholder="Search games by title, tag, or style..."
+            autocomplete="off"
+          />
+        </div>
+      </section>
+
+      <!-- Game Cards Grid -->
+      <section class="games-grid" id="games-grid" aria-label="Reyansh's Game Collection"></section>
+
+      <!-- Kid-Friendly Guide: How Reyansh Can Host & Add More Games on GitHub -->
+      <section class="creator-guide-panel" id="creator-guide-panel" aria-labelledby="guide-heading">
+        <div class="guide-header">
+          <div>
+            <span class="guide-kicker">REYANSH’S GAME STUDIO HANDBOOK</span>
+            <h2 id="guide-heading" class="guide-title">How to Host &amp; Add a New Game on GitHub</h2>
+          </div>
+          <button type="button" class="action-btn primary-btn" id="btn-guide-add-game">
+            + Open Game Builder
+          </button>
+        </div>
+
+        <div class="guide-steps">
+          <article class="guide-step-card">
+            <span class="step-num">01</span>
+            <h3>Create or Upload Your Game Repo</h3>
+            <p>
+              Make a new GitHub repository (for example, <code>super-kart-3d</code>) with an <code>index.html</code> file and enable <strong>Settings → Pages → Deploy from branch (main)</strong>.
+            </p>
+          </article>
+
+          <article class="guide-step-card">
+            <span class="step-num">02</span>
+            <h3>Get Your Live Playable Link</h3>
+            <p>
+              Within a minute, GitHub publishes your game at:<br />
+              <code>https://asthanarht.github.io/your-game-name/</code>
+            </p>
+          </article>
+
+          <article class="guide-step-card">
+            <span class="step-num">03</span>
+            <h3>Add It to Reyansh’s Game Lounge</h3>
+            <p>
+              Click <strong>“+ Add Game to Lounge”</strong> above to test it immediately and generate the code block to paste into <code>games.js</code> in this repository!
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="lounge-footer">
+      <p>
+        <strong>Reyansh’s Game Lounge</strong> · Hosted on GitHub Pages (<a href="https://github.com/asthanarht/reyanshs-game-lounge" target="_blank" rel="noopener noreferrer">GitHub Repository</a>)
+      </p>
+      <p class="footer-links">
+        <a href="https://asthanarht.github.io/bunny-star-hop-3d/" target="_blank" rel="noopener noreferrer">Bunny Star Hop 3D ↗</a>
+        <span>·</span>
+        <a href="https://asthanarht.github.io/helios-fall-3d/" target="_blank" rel="noopener noreferrer">Helios Fall 3D ↗</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- "+ Add Game to Lounge" Modal -->
+  <div class="modal-backdrop" id="add-game-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <span class="guide-kicker">REYANSH’S GAME BUILDER</span>
+          <h2 id="modal-title" class="modal-heading">Add a New Game to the Lounge</h2>
+        </div>
+        <button type="button" class="close-modal-btn" id="btn-close-modal" aria-label="Close modal">✕</button>
+      </div>
+
+      <p class="modal-intro">
+        Fill in your new game’s details below. It will appear immediately in your Lounge browser, and we’ll also generate the ready-to-copy snippet for <code>games.js</code> on GitHub!
+      </p>
+
+      <form id="add-game-form" class="add-game-form">
+        <div class="form-row">
+          <div class="form-field">
+            <label for="input-title">Game Title *</label>
+            <input type="text" id="input-title" required placeholder="e.g. Cosmic Kart 3D" />
+          </div>
+          <div class="form-field">
+            <label for="input-subtitle">Short Subtitle *</label>
+            <input type="text" id="input-subtitle" required placeholder="e.g. Turbo Zero-G Racing" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="input-play-url">Playable GitHub Pages URL *</label>
+            <input type="url" id="input-play-url" required placeholder="https://asthanarht.github.io/my-new-game/" />
+          </div>
+          <div class="form-field">
+            <label for="input-repo-url">GitHub Repo URL (optional)</label>
+            <input type="url" id="input-repo-url" placeholder="https://github.com/asthanarht/my-new-game" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="input-category">Category</label>
+            <select id="input-category">
+              <option value="Kid Adventure">Kid Adventure</option>
+              <option value="Sci-Fi Story">Sci-Fi Story</option>
+              <option value="3D Action">3D Action</option>
+              <option value="Puzzle & Strategy">Puzzle &amp; Strategy</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="input-tags">Tags (comma-separated)</label>
+            <input type="text" id="input-tags" placeholder="3D Graphics, Racing, Multiplayer" value="3D Graphics, Browser Game" />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="input-controls">Controls Hint</label>
+          <input type="text" id="input-controls" placeholder="WASD / Arrow Keys to Move · SPACE to Jump" value="WASD / Arrow Keys to Move · SPACE for Action" />
+        </div>
+
+        <div class="form-field">
+          <label for="input-desc">Game Description *</label>
+          <textarea id="input-desc" rows="3" required placeholder="Tell players what makes this game awesome!"></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit" class="action-btn primary-btn">Add to My Lounge &amp; Generate GitHub Code</button>
+        </div>
+      </form>
+
+      <div class="snippet-box" id="snippet-box" hidden>
+        <div class="snippet-header">
+          <strong>Added to Lounge! Copy this into <code>games.js</code> on GitHub to make it permanent for everyone:</strong>
+          <button type="button" class="action-btn ghost-btn" id="btn-copy-snippet">Copy Code</button>
+        </div>
+        <pre id="snippet-output" class="snippet-pre"></pre>
+      </div>
+    </div>
+  </div>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="games.js"></script>
+  <script src="lounge.js"></script>
+</body>
+</html>
