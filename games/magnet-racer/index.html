@@ -1,0 +1,79 @@
+<!doctype html>
+<!-- THESIS: The circuit is the hero; the interface is racing telemetry, not a landing page.
+OWN-WORLD: Midnight steel, coral vehicle, cyan grip rails, amber speed pads; squared instrument labels.
+STORY: Drive one lap, learn wall riding, invert, then release magnetic grip to clear the broken skyway.
+FIRST VIEWPORT: Full-bleed live 3D circuit, oversized left headline, start control below, route at right.
+FORM: Immersive arcade cockpit; the user-approved neon skyway determines the visual language. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#08151f">
+    <title>Magnet Racer</title>
+    <meta name="description" content="A 3D magnetic hovercar time trial. Race on walls, drive upside down, and jump a broken neon skyway.">
+    <meta property="og:title" content="Magnet Racer">
+    <meta property="og:description" content="The road is optional. A 3D hovercar time trial through an inverted neon skyway.">
+    <meta property="og:image" content="https://asthanarht.github.io/reyanshs-game-lounge/games/magnet-racer/cover.png">
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <canvas id="world" aria-label="3D race circuit"></canvas>
+    <div class="shade"></div>
+    <header>
+      <a class="brand" href="../../" aria-label="Back to Reyansh's Game Lounge" title="Back to Reyansh's Game Lounge">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 6v12a10 10 0 0 0 20 0V6h-6v12a4 4 0 0 1-8 0V6z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 11h6m8 0h6" stroke="currentColor" stroke-width="2"/></svg>
+        MAGNET<span>RACER</span>
+      </a>
+      <div class="track-label">SKYWAY <span>/</span> SOLO TIME TRIAL</div>
+      <button id="pause" class="small-button" type="button" aria-label="Pause race" hidden>PAUSE <kbd>ESC</kbd></button>
+    </header>
+    <main id="menu">
+      <h1 id="headline">THE ROAD<br>IS OPTIONAL<span>.</span></h1>
+      <p id="description">Grip the walls. Flip the horizon.<br>Break free when the skyway runs out.</p>
+      <div class="race-spec"><span>1.2 KM CIRCUIT</span><span>6 GATES</span><span>NO GRAVITY RULES</span></div>
+      <button id="start" class="start-button" type="button" disabled>LOADING GAME <span aria-hidden="true">&#8599;</span></button>
+      <p id="best" class="best"></p>
+      <details id="settings">
+        <summary>Controls &amp; settings</summary>
+        <div class="settings-body">
+          <p>W / &#8593; accelerate &middot; S / &#8595; brake<br>A D / &#8592; &#8594; steer &middot; Shift boost<br>Space release / reconnect &middot; R restart</p>
+          <p>Gamepad: left stick steer, RT accelerate, LT brake, A jump, B boost, Start pause.</p>
+          <label><input id="sound" type="checkbox"> Engine sound</label>
+          <label><input id="motion" type="checkbox"> Reduced camera motion</label>
+          <label><input id="contrast" type="checkbox"> High-contrast instruments</label>
+        </div>
+      </details>
+    </main>
+    <section id="hud" aria-label="Race instruments" hidden>
+      <div class="top-telemetry">
+        <div><span class="label">LAP TIME</span><strong id="timer">00:00.00</strong></div>
+        <div><span class="label">GATES</span><strong id="gates">0 / 6</strong></div>
+        <div><span class="label">TARGET</span><strong>00:33.00</strong></div>
+      </div>
+      <div class="speedometer"><span class="label">VELOCITY</span><div><strong id="speed">000</strong><span>KM/H</span></div></div>
+      <div class="energy"><div><span id="magnet">MAGNET LOCKED</span><span id="charge">100%</span></div><div class="energy-track"><div id="energy-fill"></div></div><span id="boost-hint" class="label">HOLD SHIFT TO BOOST</span></div>
+      <div id="countdown" aria-live="polite"></div>
+      <div id="notice" role="status" aria-live="polite"></div>
+    </section>
+    <aside class="route" aria-label="Circuit map">
+      <div class="route-heading"><span>SKYWAY CIRCUIT</span><span id="route-progress">READY</span></div>
+      <svg id="map" viewBox="0 0 200 140" aria-hidden="true">
+        <ellipse cx="100" cy="70" rx="82" ry="49" fill="none" stroke="#405865" stroke-width="3"/>
+        <path d="M100 119A82 49 0 0 0 100 21" fill="none" stroke="#62e6db" stroke-width="3"/>
+        <path d="M19 77l-1-10" stroke="#ffb85c" stroke-width="5"/>
+        <circle id="map-car" cx="100" cy="119" r="5" fill="#ff826b"/>
+        <text x="100" y="66" text-anchor="middle">ONE LAP.</text><text x="100" y="83" text-anchor="middle">MAKE IT COUNT.</text>
+      </svg>
+      <div class="route-key"><span>CYAN / MAGNETIC RAIL</span><span>AMBER / JUMP GAP</span></div>
+    </aside>
+    <div id="touch" aria-label="Touch driving controls" hidden>
+      <div><button data-control="4" aria-label="Steer left">&#8592;</button><button data-control="8" aria-label="Steer right">&#8594;</button></div>
+      <div><button data-control="32" aria-label="Magnetic jump">JUMP</button><button data-control="16" aria-label="Boost">BOOST</button><button data-control="2" aria-label="Brake">BRK</button><button data-control="1" aria-label="Accelerate">GO</button></div>
+    </div>
+    <footer><span id="connection" role="status">LOADING YOUR RACE</span><span class="desktop-controls"><kbd>W A S D</kbd> DRIVE <kbd>SHIFT</kbd> BOOST <kbd>SPACE</kbd> MAGNETIC JUMP</span><span>KEEP YOUR GRIP.</span></footer>
+    <pre id="debug" hidden></pre>
+    <noscript>Magnet Racer needs JavaScript and WebGL. Enable JavaScript to play.</noscript>
+    <script type="module" src="./client.js"></script>
+  </body>
+</html>

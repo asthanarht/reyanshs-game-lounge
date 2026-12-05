@@ -75,5 +75,28 @@ window.REYANSH_GAMES = [
       "Stage 2 (Grow): Balance live Water & Sunlight meters in the green zone with Compost boosts",
       "Stage 3 (Forest): Match bees, butterflies & birds to pollinate flowers and unlock real science facts"
     ]
+  },
+  {
+    id: "magnet-racer",
+    title: "Magnet Racer",
+    subtitle: "Neon Skyway 3D Hovercar Time Trial",
+    playUrl: "games/magnet-racer/",
+    repoUrl: "https://github.com/asthanarht/reyanshs-game-lounge/tree/main/games/magnet-racer",
+    category: "Arcade Racing",
+    tags: ["3D WebGL", "Wall Rides", "Magnetic Jumps", "Time Trial"],
+    badge: "New Racing Game",
+    accentColor: "#79f3e4",
+    secondaryColor: "#ff826b",
+    artStyle: "magnet-racer",
+    players: "1 Player",
+    engine: "Three.js 3D",
+    description:
+      "Race a magnetic hovercar around a 1.2 km neon skyway! Grip vertical walls, drive upside down, boost through amber pads, and release your magnet to jump the broken track. Beat your personal best with keyboard, touch, or gamepad controls.",
+    controls: "WASD / Arrows to Drive · Shift to Boost · Space to Jump · Esc to Pause · R to Restart · Touch / Gamepad",
+    highlights: [
+      "Banked wall rides and an upside-down track section",
+      "Magnetic gap jump, boost pads, and six checkpoint gates",
+      "Saved races and personal best times on your device"
+    ]
   }
 ];

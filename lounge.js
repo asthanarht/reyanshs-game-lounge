@@ -393,6 +393,47 @@
         ctx.ellipse(beeX - 2, beeY - 6, 4, 6, -0.3, 0, Math.PI * 2);
         ctx.ellipse(beeX + 3, beeY - 6, 4, 6, 0.3, 0, Math.PI * 2);
         ctx.fill();
+      } else if (style === "magnet-racer") {
+        ctx.fillStyle = "#08151f";
+        ctx.fillRect(0, 0, w, h);
+        for (let i = 0; i < 12; i++) {
+          const x = i * 52;
+          const height = 30 + (i * 37) % 65;
+          ctx.fillStyle = "#173343";
+          ctx.fillRect(x, h * 0.6 - height, 34, height + h * 0.4);
+          ctx.fillStyle = "#406477";
+          ctx.fillRect(x, h * 0.6 - height + 12, 34, 2);
+        }
+        ctx.strokeStyle = "#79f3e4";
+        ctx.lineWidth = 5;
+        for (const offset of [-32, 32]) {
+          ctx.beginPath();
+          ctx.moveTo(-20, h * 0.85 + offset);
+          ctx.bezierCurveTo(w * 0.35, h * 0.32 + offset, w * 0.65, h * 0.95 + offset, w + 20, h * 0.25 + offset);
+          ctx.stroke();
+        }
+        ctx.save();
+        ctx.translate(w * 0.52, h * 0.58 + Math.sin(t * 2) * 5);
+        ctx.rotate(-0.15);
+        ctx.fillStyle = "#ff826b";
+        ctx.beginPath();
+        ctx.moveTo(48, -11);
+        ctx.lineTo(-28, -21);
+        ctx.lineTo(-42, 14);
+        ctx.lineTo(43, 20);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = "#8ecde0";
+        ctx.fillRect(-10, -12, 25, 19);
+        ctx.strokeStyle = "#79f3e4";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(-40, 18);
+        ctx.lineTo(-63 - Math.sin(t * 6) * 7, 18);
+        ctx.moveTo(-31, -16);
+        ctx.lineTo(-56 - Math.cos(t * 6) * 7, -16);
+        ctx.stroke();
+        ctx.restore();
       } else {
         // Custom game dynamic arcade grid
         const bg = ctx.createLinearGradient(0, 0, w, h);

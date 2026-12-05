@@ -15,6 +15,16 @@ Welcome to **Reyansh's Game Lounge** — an interactive 3D browser arcade and ga
 3. **🌱🦉 [Seed to Forest — Science Adventure](https://asthanarht.github.io/seed-to-forest/)** ([Repo](https://github.com/asthanarht/seed-to-forest))
    - A 3-stage interactive plant & ecosystem science adventure: match mystery seeds to soil & sunlight, balance water/sun/compost to grow saplings, and guide pollinators to build a thriving forest!
 
+4. **[Magnet Racer](https://asthanarht.github.io/reyanshs-game-lounge/games/magnet-racer/)** ([Source](./games/magnet-racer/))
+   - A 3D hovercar time trial with magnetic wall rides, an inverted skyway, boost pads, and a gap jump. Keyboard, touch, and gamepad controls are supported; races and personal bests save on your device.
+
+Magnet Racer is hosted directly in `games/magnet-racer/`. Its bundled client and
+relative asset URLs work on GitHub Pages without a backend, external runtime CDN,
+or account. Source files are in `games/magnet-racer/src/`; after editing them,
+rebuild the committed `games/magnet-racer/client.js` bundle with Bun and Three.js
+0.180.0 (`bun install` then `bun run build` from the game directory). The Three.js
+license is included alongside the game.
+
 ---
 
 ## 🚀 How Reyansh Can Add a New Game
