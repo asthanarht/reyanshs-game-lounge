@@ -86,7 +86,9 @@
       card.className = "game-card";
       card.innerHTML = `
         <div class="card-preview">
-          <canvas class="card-art-canvas" data-art="${escapeAttr(game.artStyle || "custom")}" width="560" height="240"></canvas>
+          ${game.id === "farshore"
+            ? '<img class="card-art-canvas" src="games/farshore/cover.jpg" alt="Astronaut and lander on Sirocco" style="object-fit:cover">'
+            : `<canvas class="card-art-canvas" data-art="${escapeAttr(game.artStyle || "custom")}" width="560" height="240"></canvas>`}
           <div class="card-top-badges">
             <span class="card-badge">${escapeHTML(game.badge || "3D Game")}</span>
             <button type="button" class="fav-btn ${isFav ? "is-fav" : ""}" data-fav-id="${escapeAttr(game.id)}" aria-label="Favorite ${escapeAttr(game.title)}">
@@ -141,7 +143,7 @@
   let cardCanvases = [];
 
   function initCardCanvases() {
-    cardCanvases = Array.from(document.querySelectorAll(".card-art-canvas")).map((canvas) => ({
+    cardCanvases = Array.from(document.querySelectorAll("canvas.card-art-canvas")).map((canvas) => ({
       canvas,
       ctx: canvas.getContext("2d"),
       style: canvas.getAttribute("data-art") || "custom"

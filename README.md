@@ -17,6 +17,8 @@ Welcome to **Reyansh's Game Lounge** — an interactive 3D browser arcade and ga
 
 4. **[Magnet Racer](https://asthanarht.github.io/reyanshs-game-lounge/games/magnet-racer/)** ([Source](./games/magnet-racer/))
    - A 3D hovercar time trial with magnetic wall rides, an inverted skyway, boost pads, and a gap jump. Keyboard, touch, and gamepad controls are supported; races and personal bests save on your device.
+5. **[Farshore](https://asthanarht.github.io/reyanshs-game-lounge/?play=farshore)** ([Source](./games/farshore/))
+   - Explore five planets, solve each escape mission and return to the lander. Move with WASD or arrows, drag to look, use Space to jet-jump and E to interact. Touch controls and local saves are built in. Serve the repository over HTTP to play locally; Three.js 0.180.0 is included with its MIT license.
 
 Magnet Racer is hosted directly in `games/magnet-racer/`. Its bundled client and
 relative asset URLs work on GitHub Pages without a backend, external runtime CDN,

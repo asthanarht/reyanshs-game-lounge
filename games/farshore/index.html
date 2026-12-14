@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- Farshore: a field expedition seen through a helmet display. The live landscape
+fills the viewport. Warm ivory type and a signal-orange launch control sit left
+of the astronaut. During play only the mission, bearings and suit controls remain. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Farshore — The Five-World Expedition</title>
+  <meta name="description" content="Explore five alien worlds on foot, restore your lander and find the way home. A Three.js astronaut adventure.">
+  <meta property="og:title" content="Farshore">
+  <meta property="og:image" content="https://asthanarht.github.io/reyanshs-game-lounge/games/farshore/cover.jpg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="world" aria-label="Three-dimensional planetary expedition"></canvas>
+  <header>
+    <div class="logo"><svg viewBox="0 0 48 40" aria-hidden="true"><circle cx="24" cy="20" r="14" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="24" cy="20" rx="24" ry="6" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(-32 24 20)"/><circle cx="37" cy="5" r="3" fill="#ff9256"/></svg>FARSHORE</div>
+    <nav><button id="audio">Sound off</button><button id="pause" hidden>Pause</button></nav>
+  </header>
+  <main id="menu">
+    <h1 id="title">Farshore</h1>
+    <div id="route"></div>
+    <p id="story">Five worlds stand between you and home. Step out of the lander, follow the signals and rebuild your route through the stars.</p>
+    <button id="start" disabled>Loading terrain…</button>
+    <button id="reset" hidden>Restart planet</button>
+    <p id="keys">WASD / arrows to move · Drag to look<br>Space to jet-jump · E to interact · Esc to pause</p>
+  </main>
+  <section id="hud" hidden>
+    <div id="mission"><b id="planet"></b><div id="task"></div><div id="progress"></div></div>
+    <div id="radar"><canvas id="map" width="260" height="260" aria-label="Radar showing objectives and lander"></canvas><div id="distance"></div></div>
+    <div id="hint" role="status"></div>
+    <button id="interact" hidden></button>
+    <div id="drive">WASD &nbsp; Move &nbsp; / &nbsp; Drag &nbsp; Look &nbsp; / &nbsp; Space &nbsp; Jet-jump</div>
+    <div id="pad"><i></i></div><button id="jump">Jump</button>
+  </section>
+  <div id="error" role="alert"></div>
+  <div id="fade"></div>
+  <noscript>Enable JavaScript to play Farshore.</noscript>
+  <script type="module" src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+id,role,type,description,size/ratio,style line ref,source
+suit,player,mesh,Articulated ivory EVA suit with amber visor,1.9m,Farshore,generate
+lander,exit,mesh,Tripod return capsule,5m,Farshore,generate
+worlds,environment,shader,Ochre dunes glacial needles fungal forest lava caldera gravity islands,5 worlds,Farshore,generate
+sky,backdrop,shader,Atmospheric scattering stars and ringed moon,full screen,Farshore,generate
+relays,objectives,mesh,Numbered resonator pylons,3 per world,Farshore,generate
+score,feedback,audio,Procedural chord signals and thrusters,stereo,Farshore,generate
+cover,catalog,render,In-engine landscape capture,16:9,Farshore,generate

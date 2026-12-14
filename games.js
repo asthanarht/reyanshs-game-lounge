@@ -8,6 +8,28 @@
 
 window.REYANSH_GAMES = [
   {
+    id: "farshore",
+    title: "Farshore",
+    subtitle: "The Five-World Expedition",
+    playUrl: "games/farshore/",
+    repoUrl: "https://github.com/asthanarht/reyanshs-game-lounge/tree/main/games/farshore",
+    category: "Sci-Fi Story",
+    tags: ["3D Exploration", "Astronaut", "Five Planets", "Escape Puzzles"],
+    badge: "New Space Adventure",
+    accentColor: "#ff995c",
+    secondaryColor: "#92faff",
+    artStyle: "farshore",
+    players: "1 Player",
+    engine: "Three.js 3D",
+    description: "Stranded beyond the last orbit, you have five planets to cross. Explore alien landscapes, restore the lander and bring your astronaut home.",
+    controls: "WASD / Arrows to Move · Drag to Look · Space to Jet-jump · E to Interact · Touch Controls",
+    highlights: [
+      "Explore amber dunes, frozen towers, glowing forests, lava rivers and floating islands",
+      "Solve a different escape mission on each planet",
+      "Resume your expedition on the same device"
+    ]
+  },
+  {
     id: "bunny-star-hop-3d",
     title: "Bunny Star Hop 3D",
     subtitle: "Sunny Island 3D Platformer & Star Rush",
