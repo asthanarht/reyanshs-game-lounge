@@ -86,8 +86,8 @@
       card.className = "game-card";
       card.innerHTML = `
         <div class="card-preview">
-          ${game.id === "farshore"
-            ? '<img class="card-art-canvas" src="games/farshore/cover.jpg" alt="Astronaut and lander on Sirocco" style="object-fit:cover">'
+          ${game.coverUrl
+            ? `<img class="card-art-canvas" src="${escapeAttr(game.coverUrl)}" alt="${escapeAttr(game.coverAlt || "")}" style="object-fit:cover">`
             : `<canvas class="card-art-canvas" data-art="${escapeAttr(game.artStyle || "custom")}" width="560" height="240"></canvas>`}
           <div class="card-top-badges">
             <span class="card-badge">${escapeHTML(game.badge || "3D Game")}</span>

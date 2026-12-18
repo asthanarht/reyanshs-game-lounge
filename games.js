@@ -8,11 +8,36 @@
 
 window.REYANSH_GAMES = [
   {
+    id: "whisker-wharf",
+    title: "Whisker Wharf",
+    subtitle: "A Lakeside 3D Fishing Game",
+    playUrl: "games/whisker-wharf/",
+    repoUrl: "https://github.com/asthanarht/reyanshs-game-lounge/tree/main/games/whisker-wharf",
+    coverUrl: "games/whisker-wharf/cover.jpg",
+    coverAlt: "A tabby cat fishing from a lakeside dock at sunset",
+    category: "Kid Adventure",
+    tags: ["3D WebGL", "Fishing", "Timed Challenges", "Cozy"],
+    badge: "New Fishing Game",
+    accentColor: "#477568",
+    secondaryColor: "#ffda8b",
+    players: "1 Player",
+    engine: "WebGL 3D",
+    description: "Cast from a wooden dock as a tabby cat, then balance line tension to land your catch. Beat three challenges to reel in the legendary Golden Koi.",
+    controls: "Left / Right to Aim · Space to Cast, Hook and Reel · Touch / Gamepad",
+    highlights: [
+      "Fish the Shallows, Reed Bank and Deep Pool",
+      "Race the sunset and hunt for the Golden Koi",
+      "Discover four fish species and save your collection on your device"
+    ]
+  },
+  {
     id: "farshore",
     title: "Farshore",
     subtitle: "The Five-World Expedition",
     playUrl: "games/farshore/",
     repoUrl: "https://github.com/asthanarht/reyanshs-game-lounge/tree/main/games/farshore",
+    coverUrl: "games/farshore/cover.jpg",
+    coverAlt: "Astronaut and lander on Sirocco",
     category: "Sci-Fi Story",
     tags: ["3D Exploration", "Astronaut", "Five Planets", "Escape Puzzles"],
     badge: "New Space Adventure",

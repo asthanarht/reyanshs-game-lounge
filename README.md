@@ -19,6 +19,8 @@ Welcome to **Reyansh's Game Lounge** — an interactive 3D browser arcade and ga
    - A 3D hovercar time trial with magnetic wall rides, an inverted skyway, boost pads, and a gap jump. Keyboard, touch, and gamepad controls are supported; races and personal bests save on your device.
 5. **[Farshore](https://asthanarht.github.io/reyanshs-game-lounge/?play=farshore)** ([Source](./games/farshore/))
    - Explore five planets, solve each escape mission and return to the lander. Move with WASD or arrows, drag to look, use Space to jet-jump and E to interact. Touch controls and local saves are built in. Serve the repository over HTTP to play locally; Three.js 0.180.0 is included with its MIT license.
+6. **[Whisker Wharf](https://asthanarht.github.io/reyanshs-game-lounge/?play=whisker-wharf)** ([Source](./games/whisker-wharf/))
+   - Fish as a tabby cat in three 3D lakeside challenges, from your first catch to the legendary Golden Koi. Use Left / Right to aim, then tap Space to cast and hook, and hold or release Space to manage line tension. Touch and gamepad controls also work.
 
 Magnet Racer is hosted directly in `games/magnet-racer/`. Its bundled client and
 relative asset URLs work on GitHub Pages without a backend, external runtime CDN,
